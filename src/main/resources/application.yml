@@ -1,0 +1,31 @@
+spring:
+  mail:
+    properties:
+      mail.smtp:
+        connectiontimeout: 5000
+        timeout: 5000
+        writetimeout: 5000
+  application:
+    name: uptime-monitor
+  profiles:
+    default: local          # run with no args -> embedded H2, nothing to install
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate.jdbc.time_zone: UTC
+
+app:
+  scheduler:
+    tick-ms: 1000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: never
+  metrics:
+    tags:
+      application: uptime-monitor
